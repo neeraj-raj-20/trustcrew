@@ -6,13 +6,19 @@
 
     <groupId>com.devops</groupId>
     <artifactId>pure-deployment-app</artifactId>
-    <version>1.0.0</version>
-
-    <properties>
+    <version>1.0.0-SNAPSHOT</version> <properties>
         <maven.compiler.source>17</maven.compiler.source>
         <maven.compiler.target>17</maven.compiler.target>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        
+        <sonar.host.url>http://localhost:9000</sonar.host.url> <sonar.java.binaries>target/classes</sonar.java.binaries>
     </properties>
+
+    <scm>
+        <connection>scm:git:git://github.com/neeraj-raj-20/trustcrew.git</connection>
+        <developerConnection>scm:git:ssh://github.com:neeraj-raj-20/trustcrew.git</developerConnection>
+        <url>https://github.com/neeraj-raj-20/trustcrew</url>
+    </scm>
 
     <build>
         <plugins>
@@ -39,6 +45,23 @@
                     </archive>
                 </configuration>
             </plugin>
+
+            <plugin>
+                <groupId>org.sonarsource.scanner.maven</groupId>
+                <artifactId>sonar-maven-plugin</artifactId>
+                <version>3.10.0.2594</version>
+            </plugin>
         </plugins>
     </build>
+
+    <distributionManagement>
+        <repository>
+            <id>nexus-releases</id>
+            <name>Nexus Release Repository</name>
+            <url>http://localhost:8081/repository/maven-releases/</url> </repository>
+        <snapshotRepository>
+            <id>nexus-snapshots</id>
+            <name>Nexus Snapshot Repository</name>
+            <url>http://localhost:8081/repository/maven-snapshots/</url> </snapshotRepository>
+    </distributionManagement>
 </project>
